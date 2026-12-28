@@ -1,0 +1,127 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String        @id @default(uuid())
+  email        String        @unique
+  passwordHash String        @map("password_hash")
+  role         Role          @default(USER)
+  status       String        @default("ACTIVE")
+  createdAt    DateTime      @default(now()) @map("created_at")
+  documents    Document[]
+  sessions     ChatSession[]
+
+  @@map("users")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum DocumentStatus {
+  PENDING
+  PROCESSING
+  READY
+  FAILED
+}
+
+model Document {
+  id        String           @id @default(uuid())
+  userId    String           @map("user_id")
+  owner     User             @relation(fields: [userId], references: [id])
+  title     String
+  fileKey   String           @unique @map("file_key")
+  mimeType  String           @map("mime_type")
+  size      Int
+  status    DocumentStatus   @default(PENDING)
+  createdAt DateTime         @default(now()) @map("created_at")
+  chunks    DocumentChunk[]
+  sessions  ChatSession[]
+  summary   DocumentSummary?
+  findings  RiskFinding[]
+
+  @@index([userId])
+  @@map("documents")
+}
+
+model DocumentChunk {
+  id         String                 @id @default(uuid())
+  documentId String                 @map("document_id")
+  document   Document               @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  chunkIndex Int                    @map("chunk_index")
+  pageNumber Int?                   @map("page_number")
+  section    String?
+  content    String
+  embedding  Unsupported("vector")?
+  citations  MessageCitation[]
+  findings   RiskFinding[]
+
+  @@unique([documentId, chunkIndex])
+  @@map("document_chunks")
+}
+
+model ChatSession {
+  id         String        @id @default(uuid())
+  userId     String        @map("user_id")
+  user       User          @relation(fields: [userId], references: [id])
+  documentId String        @map("document_id")
+  document   Document      @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  title      String
+  createdAt  DateTime      @default(now()) @map("created_at")
+  messages   ChatMessage[]
+
+  @@map("chat_sessions")
+}
+
+model ChatMessage {
+  id        String            @id @default(uuid())
+  sessionId String            @map("session_id")
+  session   ChatSession       @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  role      String
+  content   String
+  createdAt DateTime          @default(now()) @map("created_at")
+  citations MessageCitation[]
+
+  @@map("chat_messages")
+}
+
+model MessageCitation {
+  id         String        @id @default(uuid())
+  messageId  String        @map("message_id")
+  message    ChatMessage   @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  chunkId    String        @map("chunk_id")
+  chunk      DocumentChunk @relation(fields: [chunkId], references: [id], onDelete: Cascade)
+  quotedText String        @map("quoted_text")
+
+  @@map("message_citations")
+}
+
+model DocumentSummary {
+  id         String   @id @default(uuid())
+  documentId String   @unique @map("document_id")
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  content    String
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@map("document_summaries")
+}
+
+model RiskFinding {
+  id                String        @id @default(uuid())
+  documentId        String        @map("document_id")
+  document          Document      @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  chunkId           String        @map("chunk_id")
+  chunk             DocumentChunk @relation(fields: [chunkId], references: [id], onDelete: Cascade)
+  category          String
+  explanation       String
+  suggestedQuestion String        @map("suggested_question")
+
+  @@map("risk_findings")
+}
