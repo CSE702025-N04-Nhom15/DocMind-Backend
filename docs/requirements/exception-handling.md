@@ -17,7 +17,7 @@
 | EX-11 | Hủy xóa hoặc dọn dở | Hủy trước khi xác nhận giữ nguyên. Sau xác nhận phải chặn truy cập dù dọn lỗi. Không báo đã giải phóng dung lượng trước khi dọn xong |
 | EX-12 | Chưa READY, xử lý thất bại hoặc gọi thử lại trùng | Báo trạng thái, chỉ thử lại từ FAILED. Không tạo tác vụ song song cho cùng lần xử lý |
 | EX-13 | Thiếu đồng ý | Chặn ở giao diện và máy chủ, không lưu hay gửi dữ liệu |
-| EX-14 | Hết lượt ngày | Chặn đúng loại tác vụ, thông báo giới hạn, vẫn xem được kết quả cũ |
+| EX-14 | Hết lượt ngày | Trả HTTP 429, chặn đúng loại tác vụ, thông báo giới hạn, vẫn xem được kết quả cũ |
 | EX-15 | Thiếu bằng chứng hoặc trích dẫn sai tài liệu | Không xuất bản thông tin thiếu căn cứ. Phân biệt thiếu bằng chứng với lỗi kỹ thuật. Không hiển thị nguồn không hợp lệ |
 | EX-16 | AI lỗi tạm thời, timeout hoặc lỗi xác thực | Áp dụng NFR-04. Không tính lượt thất bại, giữ kết quả cũ, cho phép thử lại thủ công |
 | EX-17 | Phân tích GENERAL | Không cho phân tích dù gọi API trực tiếp. Vẫn cho hỏi đáp, tóm tắt khi READY |

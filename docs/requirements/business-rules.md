@@ -32,7 +32,7 @@ Chỉ ADMIN được khóa và mở khóa USER. Kiểm tra trạng thái trên m
 
 ## BR-08 · Hạn mức file
 
-Tối đa 20 MB/file, 100 trang PDF, 50 tài liệu và 1 GB mỗi USER. Áp dụng đồng thời. Giải phóng hạn mức sau khi dọn thành công.
+Tối đa 20 MB/file, 100 trang PDF, 50 tài liệu và 1 GB mỗi USER. Áp dụng đồng thời. 1 MB = 1.000.000 byte, 1 GB = 1.000.000.000 byte. File PENDING, PROCESSING, READY và FAILED đều tính vào hạn mức. Giải phóng hạn mức sau khi dọn thành công.
 
 ## BR-09 · Phân loại
 
@@ -40,7 +40,7 @@ USER chọn GENERAL, RENTAL_CONTRACT, INTERNSHIP_CONTRACT hoặc LABOR_CONTRACT.
 
 ## BR-10 · Tên tài liệu
 
-Tên phải duy nhất trong một tài khoản khi tải lên hoặc đổi tên. Cho phép khác tên cùng nội dung, cùng tên khác chủ và dùng lại tên đã xóa. Không đối chiếu hash.
+Tên phải duy nhất trong một tài khoản khi tải lên hoặc đổi tên. Cho phép khác tên cùng nội dung, cùng tên khác chủ và dùng lại tên đã xóa. So sánh cả phần mở rộng, bỏ khoảng trắng đầu cuối và không phân biệt hoa thường. Không đối chiếu hash.
 
 ## BR-11 · Xóa
 
@@ -100,7 +100,7 @@ Thông báo sử dụng AI bên ngoài cho từng file. Ô đồng ý để tr�
 
 ## BR-25 · Hạn mức AI
 
-Mỗi USER mỗi ngày có 30 lượt hỏi, 5 lượt tóm tắt và 5 lượt phân tích. Tạo lại dùng chung hạn mức từng loại. Xem lại miễn phí.
+Mỗi USER mỗi ngày có 30 lượt hỏi, 5 lượt tóm tắt và 5 lượt phân tích. Tạo lại dùng chung hạn mức từng loại. Xem lại miễn phí. Đặt lại lúc 00:00 giờ Việt Nam (UTC+7), không cộng dồn. Hết lượt trả HTTP 429.
 
 ## BR-26 · Tính lượt
 

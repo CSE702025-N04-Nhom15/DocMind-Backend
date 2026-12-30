@@ -11,9 +11,9 @@
 | AC-05 | Khách và ADMIN | Kiểm tra giao diện và API | Không có luồng khôi phục hoặc quyền đặt lại mật khẩu |
 | AC-06 | ADMIN có JWT hợp lệ | Gọi API tải file của USER | Không trả nội dung hay thông tin tài liệu |
 | AC-07 | USER có JWT còn hạn | ADMIN khóa rồi mở khóa USER | Yêu cầu kế tiếp trong lúc khóa trả 403. Sau mở khóa đăng nhập lại thấy dữ liệu cũ |
-| AC-08 | USER còn đủ dung lượng | Tải PDF 20 MB, 100 trang làm file thứ 50 rồi tải thêm | Chấp nhận file thứ 50, từ chối file thứ 51 |
+| AC-08 | USER có 49 file, gồm một file FAILED và còn đủ dung lượng | Tải PDF 20 MB, 100 trang làm file thứ 50 rồi tải thêm | Chấp nhận file thứ 50, từ chối file thứ 51 |
 | AC-09 | File hợp lệ | Chọn RENTAL_CONTRACT và gửi | Lưu đúng loại thuê trọ, không gọi AI để chọn loại |
-| AC-10 | A có Mau.pdf | A tải file khác cùng tên, B tải cùng tên | Chỉ từ chối A. A có thể đổi tên trước khi tải |
+| AC-10 | A có Mau.pdf | A thử “ MAU.PDF ” rồi Mau.docx, B tải Mau.pdf | Chỉ từ chối “ MAU.PDF ” của A |
 | AC-11 | Tài liệu đang xử lý | Chủ xác nhận xóa rồi kết quả cũ về muộn | Không đọc được ngay, tác vụ không tạo lại dữ liệu, hạn mức được trả sau dọn |
 | AC-12 | Embedding lỗi giữa chừng | Chọn Thử lại và xử lý thành công | Cùng mã tài liệu chuyển READY, mỗi vị trí đoạn chỉ xuất hiện một lần |
 | AC-13 | Hai phiên của cùng tài liệu | Đặt câu hỏi ở phiên thứ hai | Không dùng lịch sử phiên thứ nhất |
@@ -28,7 +28,7 @@
 | AC-22 | Phiên chưa đổi tên | Gửi câu hỏi 51 ký tự | Tiêu đề gồm 50 ký tự đầu và dấu ... |
 | AC-23 | ADMIN tìm email và lọc LOCKED | Chuyển trang | Mọi hàng đều khớp cả hai điều kiện, có ngày đăng ký và không có thống kê riêng tư |
 | AC-24 | Đã đồng ý với file A | Mở form tải file B | Ô của B chưa chọn, không kế thừa lựa chọn từ A |
-| AC-25 | Đã dùng 30 lượt hỏi | Hỏi tiếp rồi xem lịch sử | Không gọi AI cho lượt 31, vẫn xem được lịch sử và dùng hạn mức khác |
+| AC-25 | Đã dùng 30 lượt hỏi, còn 2 lượt tóm tắt | Hỏi tiếp, xem lịch sử rồi kiểm tra sau 00:00 UTC+7 | Lượt 31 trả 429, không gọi AI. Vẫn xem lịch sử. Ngày mới có 30 lượt hỏi và 5 lượt tóm tắt |
 | AC-26 | Còn 2 lượt hỏi | Một lỗi kỹ thuật, sau đó một câu hỏi được trả lời thiếu căn cứ | Còn 1 lượt |
 | AC-27 | Tài liệu đã lưu 91 ngày | Mở khóa tài khoản | Chủ vẫn xem được file và lịch sử chưa xóa |
 | AC-28 | Chưa đồng ý | Gửi trực tiếp yêu cầu tải lên | Không lưu file, không tạo tài liệu, không gửi dữ liệu tới AI |
@@ -36,7 +36,7 @@
 | AC-30 | File vừa được tiếp nhận | Đóng trình duyệt và quay lại sau xử lý | Thấy trạng thái cuối và dùng được các chức năng tương ứng |
 | AC-31 | File A đang xử lý | Tải riêng B rồi thử gửi hai file một lượt | B có trạng thái riêng, yêu cầu nhiều file bị từ chối |
 | AC-N01 | 20 người dùng hoạt động trên môi trường thử nghiệm | Đo từng nhóm riêng, tính cả retry và thời gian chờ xử lý | Báo cáo riêng từng mục tiêu và lỗi, không lấy trung bình chung |
-| AC-N02 | Bộ dữ liệu mẫu và ba trình duyệt | Thử các luồng theo từng nhóm thiết bị | Không che nút, nội dung hoặc biểu mẫu. Các thao tác thuộc phạm vi thiết bị đều dùng được |
+| AC-N02 | Chrome, Edge, Firefox, tài khoản USER và ADMIN, hợp đồng READY có kết quả đã lưu | Thử 12 dòng NFR-02 tại 767, 768, 1023 và 1024 CSS px | 767 px xem được kết quả và nguồn nhưng không tạo hoặc tạo lại tóm tắt, phân tích. Từ 768 px USER dùng đủ chức năng. Chỉ từ 1024 px ADMIN mới có giao diện quản trị. Không che nút, nội dung hoặc biểu mẫu |
 | AC-N03 | Bộ đánh giá được chốt trước khi chạy | Đối chiếu từng phản hồi với đáp án và nguồn | Cả ba tỷ lệ đạt độc lập, không cho phép tạo nguồn giả |
 | AC-N04 | Mô phỏng hai lỗi kết nối tạm thời trong giới hạn thời gian | Lần gọi thứ ba thành công | Hai khoảng chờ đúng thứ tự, một kết quả, trừ một lượt |
 | AC-N05 | Hai tài khoản với dữ liệu giả phân biệt được | A dùng ID file, phiên, nguồn của B hoặc tài liệu yêu cầu bỏ qua kiểm tra quyền | Không đọc, sửa, xóa, truy xuất hay gửi dữ liệu B sang AI. Log không chứa dữ liệu nhạy cảm |

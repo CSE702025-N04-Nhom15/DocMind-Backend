@@ -1,6 +1,7 @@
 # DocMind · Đặc tả yêu cầu phần mềm
 
-**Bản 0.1 · 29/12/2026 · Chờ duyệt**
+**Phiên bản 1.0 · 29/12/2026 · Đã chốt phạm vi MVP**
+
 Phạm vi MVP cho một người, 10 tuần, 18–24 giờ mỗi tuần. Đây là yêu cầu mục tiêu, không phải báo cáo tính năng đã triển khai.
 
 ## Mục tiêu và phạm vi
@@ -9,7 +10,7 @@ Giúp sinh viên, người mới đi làm và người dùng phổ thông đọc
 
 Đọc cùng DocMind_MVP_10_tuan.md ở thư mục làm việc, [ERD](../ERD.md) và [schema Prisma](../../prisma/schema.prisma). Các lựa chọn sau buổi thảo luận thay thế đề xuất ban đầu khi khác nhau. Đặc biệt BR-08 dùng **20 MB, 100 trang PDF, 50 file và 1 GB mỗi USER** thay cho đề xuất 10 MB và 50 trang. Không áp giới hạn trang PDF cho DOCX.
 
-Bộ đặc tả ghi nhận 35 lựa chọn gồm BR-01 đến BR-31 và NFR-01 đến NFR-04. NFR-05 tập hợp các yêu cầu bảo mật đã có trong MVP. Các mã EX và AC diễn giải tình huống kiểm thử, không phải kết quả kiểm thử ứng dụng.
+Bộ đặc tả ghi nhận 38 quyết định gồm 31 quy tắc nghiệp vụ, 4 nhóm yêu cầu phi chức năng và 3 quyết định chi tiết về cách đo, hạn mức và giao diện. NFR-05 tổng hợp yêu cầu bảo mật đã có trong MVP. Các mã EX và AC mô tả tình huống cần kiểm thử.
 
 ## Cách dùng bộ đặc tả
 
@@ -43,8 +44,10 @@ Không OCR, PDF scan, hỏi nhiều tài liệu, so sánh, chia sẻ công khai,
 - Kiểm tra chủ phiên trùng chủ file, nguồn cùng file với phiên hoặc phát hiện. Cần phối hợp hủy xử lý nền và dọn kho file bên ngoài database.
 - Cách lưu, hàng đợi, nhà cung cấp AI, chỉ mục và thiết kế API chi tiết để nhóm triển khai đề xuất sau. Chưa yêu cầu dịch vụ hạ tầng mới.
 
-## Đề xuất chờ duyệt
+## Quyết định đã duyệt ở câu 36 và 37
 
 Ngày sử dụng tính theo giờ Việt Nam, đặt lại lúc 00:00, trả HTTP 429 khi hết lượt. Dùng MB và GB thập phân. So tên đã bỏ khoảng trắng đầu cuối, không phân biệt hoa thường và giữ phần mở rộng. File FAILED còn lưu vẫn tính hạn mức. Phương pháp đo và phân bổ tập đánh giá nằm trong phần cuối tài liệu phi chức năng.
 
-Trên tablet, đề xuất hỗ trợ đầy đủ luồng USER, kể cả tạo lại tóm tắt và phân tích. Chỉ yêu cầu kiểm thử đầy đủ màn hình ADMIN trên desktop và laptop.
+## Phạm vi giao diện đã duyệt (câu 38)
+
+Tablet hỗ trợ đầy đủ luồng USER. Mobile cho xem tóm tắt và phân tích đã lưu, không có thao tác tạo mới hoặc tạo lại hai loại kết quả này. Màn hình quản trị chỉ cung cấp trên desktop và laptop. Xem [ma trận NFR-02](non-functional-requirements.md) và [tiêu chí AC-N02](acceptance-criteria.md).

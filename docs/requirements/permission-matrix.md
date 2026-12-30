@@ -1,5 +1,7 @@
 # Ma trận phân quyền
 
+Ma trận này quy định quyền theo tài khoản. Phạm vi thao tác hiển thị trên từng thiết bị được quy định tại [NFR-02](non-functional-requirements.md). Ví dụ, USER trên mobile vẫn có thể mở nguồn của bản tóm tắt đã lưu dù giao diện không cung cấp nút tạo lại.
+
 [DocMind MVP](SRS.md) · [Ma trận truy vết](traceability-matrix.md)
 
 | Thao tác | Khách | USER hoạt động | USER bị khóa | ADMIN |
