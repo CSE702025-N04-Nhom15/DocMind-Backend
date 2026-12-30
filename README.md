@@ -17,7 +17,7 @@ Các lệnh dưới đây dùng PowerShell trên Windows. Cài Git và Node.js 2
 
 Sau khi clone, chạy `npm ci` ở gốc repo để cài devDependencies và kích hoạt Husky qua `prepare`. Nếu đã có dependency, dùng `npm run prepare` để kích hoạt lại. Kiểm tra `git config --get core.hooksPath` trả về `.husky/_`. Không commit thư mục sinh tự động `.husky/_`.
 
-Trước commit, [hook](.husky/pre-commit) chạy `npm run check:staged`. Có thể chạy lệnh này thủ công sau khi stage. Xem [phạm vi file](lint-staged.config.mjs). ESLint và Prettier kiểm tra các file phù hợp. Không dùng cờ tự sửa. lint-staged không tạo stash dự phòng, có thể tạm ẩn phần chưa stage của file stage một phần. Tránh sửa file khi hook đang chạy. Nếu lỗi, sửa đúng file, xem diff rồi stage lại phần cần thiết.
+Trước commit, [hook](.husky/pre-commit) chạy `npm run check:staged`. Có thể chạy lệnh này thủ công sau khi stage. Xem [phạm vi file](lint-staged.config.mjs). ESLint và Prettier kiểm tra các file phù hợp. Không dùng cờ tự sửa. Nếu một file có cả thay đổi đã stage và chưa stage, hook dừng trước khi lint để giữ nguyên hai phần. Hãy tách phần chưa muốn commit ra an toàn hoặc chỉ stage toàn bộ file khi muốn đưa tất cả thay đổi của file đó vào commit. Tránh sửa file khi hook đang chạy. Nếu lỗi, sửa đúng file, xem diff rồi stage lại phần cần thiết.
 
 Để kiểm tra Python trong app và tests, chuẩn bị `ai-service/.venv` và cài `requirements-dev.txt` theo hướng dẫn P0. Hook chạy Ruff check và format --check bằng executable của venv trên Windows hoặc Linux/macOS. Không dùng Ruff toàn máy.
 

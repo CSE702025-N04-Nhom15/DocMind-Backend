@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "scripts": {
     "prepare": "husky",
-    "check:staged": "lint-staged --no-stash --fail-on-changes",
+    "check:staged": "node .husky/check-staged.mjs && lint-staged --no-stash --fail-on-changes",
     "lint": "eslint src test",
     "format": "prettier --write src test eslint.config.mjs tsconfig.eslint.json package.json lint-staged.config.mjs .github/workflows/ci.yml",
     "format:check": "prettier --check src test eslint.config.mjs tsconfig.eslint.json package.json lint-staged.config.mjs .github/workflows/ci.yml",
