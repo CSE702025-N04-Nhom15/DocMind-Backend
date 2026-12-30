@@ -14,6 +14,7 @@ model User {
   role         Role          @default(USER)
   status       String        @default("ACTIVE")
   createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @default(now()) @updatedAt @map("updated_at")
   documents    Document[]
   sessions     ChatSession[]
 
@@ -42,6 +43,7 @@ model Document {
   size      Int
   status    DocumentStatus   @default(PENDING)
   createdAt DateTime         @default(now()) @map("created_at")
+  updatedAt DateTime         @default(now()) @updatedAt @map("updated_at")
   chunks    DocumentChunk[]
   sessions  ChatSession[]
   summary   DocumentSummary?
