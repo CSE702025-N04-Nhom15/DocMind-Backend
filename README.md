@@ -2,6 +2,13 @@
 
 Backend tuần 1 cung cấp API kiểm tra kết nối, Swagger, dịch vụ FastAPI và schema 8 bảng. Đăng nhập, tải tài liệu và hỏi đáp AI chưa triển khai. [Mã nguồn frontend](https://github.com/CSE702025-N04-Nhom15/DocMind-Frontend)
 
+## Tài liệu dự án
+
+- [Kế hoạch MVP 10 tuần](docs/DocMind_MVP_10_tuan.md)
+- [Đặc tả yêu cầu SRS v1.0](docs/requirements/SRS.md) và [ma trận truy vết](docs/requirements/traceability-matrix.md)
+- [ERD và các ràng buộc dữ liệu](docs/ERD.md)
+- [Báo cáo ERD, luồng AI và 30 câu hỏi kiểm thử](docs/reports/DocMind_Bao_cao_ERD_RAG.md)
+
 ## Chuẩn bị
 
 Các lệnh dưới đây dùng PowerShell trên Windows. Cài Git và Node.js 22.12+ kèm npm. Nếu chạy toàn hệ thống, mở Docker Desktop ở chế độ Linux containers với Docker Compose v2 trở lên. Chỉ cần cài Python 3.12 trên máy khi chạy FastAPI ngoài Docker.

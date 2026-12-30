@@ -8,7 +8,7 @@ Phạm vi MVP cho một người, 10 tuần, 18–24 giờ mỗi tuần. Đây l
 
 Giúp sinh viên, người mới đi làm và người dùng phổ thông đọc tài liệu tiếng Việt, kiểm chứng câu trả lời và nhận diện điều khoản cần hỏi lại. Luồng ưu tiên là tải file riêng tư → xử lý → hỏi đáp trên một tài liệu → mở bằng chứng. ADMIN chỉ quản lý tài khoản USER.
 
-Đọc cùng DocMind_MVP_10_tuan.md ở thư mục làm việc, [ERD](../ERD.md) và [schema Prisma](../../prisma/schema.prisma). Các lựa chọn sau buổi thảo luận thay thế đề xuất ban đầu khi khác nhau. Đặc biệt BR-08 dùng **20 MB, 100 trang PDF, 50 file và 1 GB mỗi USER** thay cho đề xuất 10 MB và 50 trang. Không áp giới hạn trang PDF cho DOCX.
+Đọc cùng [kế hoạch MVP 10 tuần](../DocMind_MVP_10_tuan.md), [ERD](../ERD.md) và [schema Prisma](../../prisma/schema.prisma). Các lựa chọn sau buổi thảo luận thay thế đề xuất ban đầu khi khác nhau. Đặc biệt BR-08 dùng **20 MB, 100 trang PDF, 50 file và 1 GB mỗi USER** thay cho đề xuất 10 MB và 50 trang. Không áp giới hạn trang PDF cho DOCX.
 
 Bộ đặc tả ghi nhận 38 quyết định gồm 31 quy tắc nghiệp vụ, 4 nhóm yêu cầu phi chức năng và 3 quyết định chi tiết về cách đo, hạn mức và giao diện. NFR-05 tổng hợp yêu cầu bảo mật đã có trong MVP. Các mã EX và AC mô tả tình huống cần kiểm thử.
 
