@@ -11,7 +11,43 @@ Backend tuần 1 cung cấp API kiểm tra kết nối, Swagger, dịch vụ Fas
 
 ## Chuẩn bị
 
-Các lệnh dưới đây dùng PowerShell trên Windows. Cài Git và Node.js 22.12+ kèm npm. Nếu chạy toàn hệ thống, mở Docker Desktop ở chế độ Linux containers với Docker Compose v2 trở lên. Chỉ cần cài Python 3.12 trên máy khi chạy FastAPI ngoài Docker.
+Các lệnh dưới đây dùng PowerShell trên Windows. Cài Git và Node.js 22 LTS từ 22.13 hoặc 24 LTS kèm npm. Nếu chạy toàn hệ thống, mở Docker Desktop ở chế độ Linux containers với Docker Compose v2 trở lên. Chỉ cần cài Python 3.12 trên máy khi chạy FastAPI ngoài Docker.
+
+### Hook và CI (P1)
+
+Sau khi clone, chạy `npm ci` ở gốc repo để cài devDependencies và kích hoạt Husky qua `prepare`. Nếu đã có dependency, dùng `npm run prepare` để kích hoạt lại. Kiểm tra `git config --get core.hooksPath` trả về `.husky/_`. Không commit thư mục sinh tự động `.husky/_`.
+
+Trước commit, [hook](.husky/pre-commit) chạy `npm run check:staged`. Có thể chạy lệnh này thủ công sau khi stage. Xem [phạm vi file](lint-staged.config.mjs). ESLint và Prettier kiểm tra các file phù hợp. Không dùng cờ tự sửa. Nếu một file có cả thay đổi đã stage và chưa stage, hook dừng trước khi lint để giữ nguyên hai phần. Hãy tách phần chưa muốn commit ra an toàn hoặc chỉ stage toàn bộ file khi muốn đưa tất cả thay đổi của file đó vào commit. Tránh sửa file khi hook đang chạy. Nếu lỗi, sửa đúng file, xem diff rồi stage lại phần cần thiết.
+
+Để kiểm tra Python trong app và tests, chuẩn bị `ai-service/.venv` và cài `requirements-dev.txt` theo hướng dẫn P0. Hook chạy Ruff check và format --check bằng executable của venv trên Windows hoặc Linux/macOS. Không dùng Ruff toàn máy.
+
+[GitHub Actions](.github/workflows/ci.yml) chạy khi push và khi có pull request, tắt Husky trên runner. Ba job độc lập kiểm tra NestJS (Prisma validate/generate, lint, format, Jest, build), FastAPI (Ruff và Pytest) và PostgreSQL 16 có pgvector. Job database chỉ deploy migration vào service tạm của runner, kiểm tra trạng thái và chạy test timestamp có rollback. Không truyền DATABASE_URL của môi trường thật vào job này. CI không deploy ứng dụng và không tự cấu hình quy tắc chặn merge.
+
+### Kiểm tra chất lượng code (P0)
+
+Sau `npm ci`, chạy từ thư mục backend. ESLint kiểm tra TypeScript có thông tin kiểu trong src và test. Prettier kiểm tra các thư mục đó và một số file cấu hình. EditorConfig đặt UTF-8, LF và quy tắc thụt dòng trong editor có hỗ trợ.
+
+~~~powershell
+npm run lint
+npm run format:check
+npm test
+npm run build
+~~~
+
+Dùng `npm run format` để ghi lại định dạng trong phạm vi script, rồi xem diff. Với Markdown, dùng Prettier cho từng file được chọn để tránh sửa hàng loạt. Không cần cài ESLint hoặc Prettier toàn máy.
+
+Ruff chỉ dùng khi phát triển AI Service. Từ backend sau khi tạo môi trường ảo theo hướng dẫn bên dưới, dùng bộ dependency dev bao gồm requirements.lock và Ruff. Docker vẫn dùng requirements.lock.
+
+~~~powershell
+Push-Location ai-service
+.venv/Scripts/python.exe -m pip install -r requirements-dev.txt
+.venv/Scripts/python.exe -m ruff check app tests
+.venv/Scripts/python.exe -m ruff format --check app tests
+.venv/Scripts/python.exe -m pytest
+Pop-Location
+~~~
+
+Muốn ghi định dạng Python, bỏ `--check` trong lệnh Ruff format.
 
 ### Tải mã nguồn lần đầu
 
