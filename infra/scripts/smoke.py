@@ -1,6 +1,7 @@
 """Run from backend after building both repos and installing AI dependencies."""
 import json
 import os
+import secrets
 import subprocess
 import sys
 import time
@@ -36,7 +37,8 @@ with ExitStack() as stack:
 
     ai = start(root / "ai-service", [sys.executable, "-m", "uvicorn", "app.main:app", "--port", "18000"])
     assert json.loads(wait_for("http://127.0.0.1:18000/health")) == {"status": "ok"}
-    api = start(root, ["node", "dist/main.js"], PORT="13000", AI_URL="http://127.0.0.1:18000")
+    api = start(root, ["node", "dist/main.js"], PORT="13000", AI_URL="http://127.0.0.1:18000",
+                JWT_SECRET=secrets.token_hex(32), APP_ORIGIN="http://127.0.0.1:15173", NODE_ENV="test")
     wait_for("http://127.0.0.1:13000/api/health")
     ui = start(web, ["node", "node_modules/vite/bin/vite.js", "preview", "--host", "127.0.0.1",
                      "--port", "15173", "--strictPort"], API_TARGET="http://127.0.0.1:13000")

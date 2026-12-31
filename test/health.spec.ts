@@ -1,6 +1,11 @@
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { AppModule } from '../src/app.module';
+import { randomBytes } from 'node:crypto';
+beforeAll(() => {
+  process.env.JWT_SECRET = randomBytes(32).toString('hex');
+  process.env.APP_ORIGIN = 'http://localhost:5173';
+});
 
 afterEach(() => {
   jest.restoreAllMocks();

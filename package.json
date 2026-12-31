@@ -12,14 +12,17 @@
     "build": "tsc",
     "start": "node dist/main.js",
     "test": "jest --runInBand",
-    "db:deploy": "prisma migrate deploy"
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "node dist/modules/auth/seed-admin.js"
   },
   "dependencies": {
     "@nestjs/common": "11",
     "@nestjs/core": "11",
+    "@nestjs/jwt": "^11.0.2",
     "@nestjs/platform-express": "11",
     "@nestjs/swagger": "11",
     "@prisma/client": "6",
+    "bcryptjs": "^3.0.3",
     "dotenv": "16",
     "reflect-metadata": "0.2",
     "rxjs": "7"
