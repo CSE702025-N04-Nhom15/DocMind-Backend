@@ -46,7 +46,7 @@ Giữ 401 cho xác thực không hợp lệ, 403 cho JWT tài khoản khóa và 
 | 202, 204 | Đã nhận công việc nền, thành công không body | BR-30, FR02 |
 | 400 | VALIDATION_ERROR cho input, mật khẩu, loại sai hoặc nhiều file | EX-01/04/08/09 |
 | 401 | AUTH_INVALID_CREDENTIALS dùng thông báo chung, AUTH_TOKEN_INVALID, AUTH_TOKEN_EXPIRED | EX-05 |
-| 403 | AUTH_FORBIDDEN, AUTH_ACCOUNT_LOCKED, từ chối phân tích GENERAL | EX-07/17 |
+| 403 | AUTH_FORBIDDEN, ACCOUNT_LOCKED, CSRF_INVALID, từ chối phân tích GENERAL | EX-07/17 |
 | 404 | DOCUMENT_NOT_FOUND cho cả không tồn tại và chéo chủ | EX-07 |
 | 409 | AUTH_EMAIL_ALREADY_EXISTS, DOCUMENT_TITLE_ALREADY_EXISTS, DOCUMENT_NOT_READY, xung đột retry | EX-03/10/12 |
 | 413, 415 | DOCUMENT_FILE_TOO_LARGE, DOCUMENT_UNSUPPORTED_FORMAT | EX-02/08 |

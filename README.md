@@ -1,6 +1,25 @@
 # DocMind Backend
 
-Backend tuần 1 cung cấp API kiểm tra kết nối, Swagger, dịch vụ FastAPI và schema 8 bảng. Đăng nhập, tải tài liệu và hỏi đáp AI chưa triển khai. [Mã nguồn frontend](https://github.com/CSE702025-N04-Nhom15/DocMind-Frontend)
+Backend cung cấp xác thực, quản trị tài khoản USER, kiểm tra kết nối, Swagger, dịch vụ FastAPI và schema 8 bảng. Tải tài liệu và hỏi đáp AI chưa triển khai. [Mã nguồn frontend](https://github.com/CSE702025-N04-Nhom15/DocMind-Frontend)
+
+## Xác thực và quản trị
+
+Nếu đã có `.env`, giữ nguyên cấu hình cũ và bổ sung `JWT_SECRET` ngẫu nhiên riêng (tối thiểu 32 byte, tạo bằng `node -p "require('crypto').randomBytes(32).toString('hex')"`) cùng `APP_ORIGIN=http://localhost:5173`. Dùng đúng origin trình duyệt, không có dấu / cuối. Production cần `NODE_ENV=production` và origin HTTPS. Không đưa khóa ký vào frontend.
+
+Sau khi build và có schema, để khởi tạo ADMIN, cấu hình tạm `ADMIN_EMAIL`, `ADMIN_PASSWORD` rồi chạy `npm run db:seed` trong backend với DATABASE_URL đúng môi trường. Gỡ hai biến ADMIN sau khi seed. Script chỉ tạo ADMIN nếu email chưa tồn tại, giữ nguyên ADMIN cũ và báo lỗi khi trùng USER. Không tự chạy lúc khởi động.
+
+React gọi cùng origin qua proxy `/api`. Với POST và PATCH, gửi header `X-DocMind-CSRF: 1` và để trình duyệt gửi Origin. API đối chiếu cả hai, không bật CORS. Khi thử Swagger, truy cập qua proxy của frontend. Cookie `docmind_session` có HttpOnly, Path=/api, SameSite=Lax, Secure khi dùng HTTPS. JWT hết hạn sau 24 giờ, không refresh. Logout xóa cookie, không thu hồi bản JWT đã sao chép.
+
+| Route | Hợp đồng |
+| --- | --- |
+| POST /api/auth/register | email, password, confirmPassword. 201 USER ACTIVE, không tạo phiên. 409 AUTH_EMAIL_ALREADY_EXISTS |
+| POST /api/auth/login | email, password. 200 hồ sơ và Set-Cookie. 401 AUTH_INVALID_CREDENTIALS hoặc 403 ACCOUNT_LOCKED |
+| POST /api/auth/logout | 204 kể cả khi phiên không hợp lệ |
+| GET /api/users/me | 200 hồ sơ gồm id, email, role, status, createdAt. 401 JWT sai/hết hạn, 403 ACCOUNT_LOCKED |
+| GET /api/admin/users | ADMIN tìm theo email, status, page (1), pageSize (10, tối đa 50). Chỉ USER, trả data và meta |
+| PATCH /api/admin/users/:id/status | ADMIN gửi status ACTIVE hoặc LOCKED, trả 204. 404 USER_NOT_FOUND nếu đích không phải USER |
+
+Route mới mặc định bị chặn. Dùng `@Access('USER')` cho nghiệp vụ tài liệu và kiểm tra chủ sở hữu trong truy vấn. ADMIN không kế thừa quyền USER. Định dạng phản hồi theo [quy ước API](docs/conventions/api-convention.md).
 
 ## Tài liệu dự án
 
@@ -87,7 +106,9 @@ Set-Location backend
 if (!(Test-Path .env)) {
   $pw = node -p "require('crypto').randomBytes(24).toString('hex')"
   if (!$pw) { throw 'Không tạo được mật khẩu. Kiểm tra Node.js.' }
-  (Get-Content .env.example).Replace('replace_with_random_hex',$pw) | Set-Content .env -Encoding ascii
+  $jwt = node -p "require('crypto').randomBytes(32).toString('hex')"
+  if (!$jwt) { throw 'Không tạo được khóa JWT.' }
+  (Get-Content .env.example).Replace('replace_with_random_hex',$pw).Replace('JWT_SECRET=',"JWT_SECRET=$jwt") | Set-Content .env -Encoding ascii
 }
 docker compose config -q
 docker compose up -d --build
