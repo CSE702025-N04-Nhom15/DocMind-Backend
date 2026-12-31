@@ -21,9 +21,14 @@ export class UserListResponse {
   @ApiProperty({ type: [UserRow] }) data!: UserRow[];
   @ApiProperty() meta!: Pagination;
 }
+class FieldIssue {
+  @ApiProperty() field!: string;
+  @ApiProperty() message!: string;
+}
 class ErrorInfo {
   @ApiProperty() code!: string;
   @ApiProperty() message!: string;
+  @ApiProperty({ type: [FieldIssue], required: false }) details?: FieldIssue[];
 }
 class ErrorResponse {
   @ApiProperty() error!: ErrorInfo;

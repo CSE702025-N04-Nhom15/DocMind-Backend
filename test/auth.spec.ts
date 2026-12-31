@@ -53,6 +53,18 @@ afterAll(async () => {
   await app?.close();
 });
 beforeEach(() => jest.resetAllMocks());
+it.each(['user@example.c', 'user@example.123', 'a..b@example.org'])(
+  'rejects invalid registration %s before writing',
+  async (email) => {
+    const r = await api()
+      .post('/api/auth/register')
+      .set(headers)
+      .send({ ...registration, email })
+      .expect(400);
+    expect(r.body.error.details[0].field).toBe('email');
+    expect(db.user.create).not.toHaveBeenCalled();
+  },
+);
 it('rejects elevated fields, weak secrets and mismatches before persistence', async () => {
   for (const data of [
     { role: 'ADMIN' },

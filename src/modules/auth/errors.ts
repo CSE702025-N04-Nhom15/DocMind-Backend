@@ -4,7 +4,12 @@ import type { ServerResponse } from 'node:http';
 export function fail(status: number, code: string, message: string): never {
   throw new HttpException({ error: { code, message } }, status);
 }
-export function invalid(): never {
+export function invalid(field?: string, message = 'Dữ liệu không hợp lệ.'): never {
+  if (field)
+    throw new HttpException(
+      { error: { code: 'VALIDATION_ERROR', message, details: [{ field, message }] } },
+      400,
+    );
   fail(400, 'VALIDATION_ERROR', 'Dữ liệu không hợp lệ.');
 }
 @Catch()

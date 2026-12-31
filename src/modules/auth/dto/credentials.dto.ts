@@ -26,7 +26,8 @@ export function credentials(value: unknown, register = false): LoginDto {
     register ? ['email', 'password', 'confirmPassword'] : ['email', 'password'],
   );
   const { password } = data;
-  if (typeof data.email !== 'string' || typeof password !== 'string' || !password) invalid();
+  if (typeof data.email !== 'string') invalid('email', 'Vui lòng nhập email.');
+  if (typeof password !== 'string' || !password) invalid('password', 'Vui lòng nhập mật khẩu.');
   const email = normalizeEmail(data.email);
   const [local, domain, ...extra] = email.split('@');
   if (
@@ -35,18 +36,20 @@ export function credentials(value: unknown, register = false): LoginDto {
     local.length > 64 ||
     extra.length ||
     !domain?.includes('.') ||
+    (register && !/^[a-z]{2,}$/.test(domain.split('.').at(-1) ?? '')) ||
     local.split('.').some((part) => !/^[a-z0-9!#$%&'*+/=?^_{}|~-]+$/.test(part)) ||
     domain.split('.').some((part) => !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(part))
   )
-    invalid();
+    invalid('email', 'Email không đúng định dạng.');
+  if (register && password !== data.confirmPassword)
+    invalid('confirmPassword', 'Mật khẩu không khớp.');
   if (
     register &&
-    (password !== data.confirmPassword ||
-      Array.from(password).length < 8 ||
+    (Array.from(password).length < 8 ||
       !/[A-Z]/.test(password) ||
       !/[a-z]/.test(password) ||
       !/[0-9]/.test(password))
   )
-    invalid();
+    invalid('password', 'Mật khẩu cần ít nhất 8 ký tự, gồm chữ hoa, chữ thường và chữ số.');
   return { email, password };
 }
